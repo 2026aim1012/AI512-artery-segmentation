@@ -1,0 +1,69 @@
+run mu_hires_s42: Mamba-UNet + conv hi-res stages
+  model: Mamba-UNet + conv hi-res stages
+  loss:  0.5*CE + 0.5*Dice
+Kaggle: True | Colab: True | run folder: /kaggle/working/runs/mu_hires_s42
+PyTorch 2.11.0+cu130 | device: cuda (Tesla T4) | mixed precision: True
+DCA1 files in: /kaggle/working/dca1_data
+train 85 | val 19 | test 30 images: all 134 pairs used, no overlap
+at most 300 epochs x 85 images / batch 24 = 1063 iterations (warm-up 53); validation every 18 iterations; early stopping after 50 epochs without improvement (not before epoch 100)
+vessel pixels per training image: mean 0.055, min 0.027, max 0.109
+batch (24, 1, 320, 320) | image range 0.0 - 1.0 | mask values [0.0, 1.0]
+Testing the selective scan (the first Triton call compiles the kernels, ~30 s) ...
+  triton: largest relative error vs the float64 loop = 3.1e-06
+→ selective-scan backend: triton
+VMamba-Tiny: 119 encoder tensors and 78 mirrored decoder tensors loaded, 0 skipped (shape mismatch), 47 of the model's 244 tensors keep their init
+Mamba-UNet + conv hi-res stages: 19.21 M parameters | a 1x1x320x320 input gives (1, 1, 320, 320)
+micro-batch 24: out of memory
+micro-batch 12: peak 11.47 GB of 15.6 GB | 2.56 s per forward+backward
+→ micro-batch 12 x 2 accumulation steps = batch 24. Estimated training time ≈ 1.51 h for 1063 iterations (300 epochs; + a few minutes for the test evaluation)
+iter    18/1063 (epoch   5.1) | lr 1.00e-04 | train loss 0.5795 | val Dice 0.0125 | best 0.0125 @ epoch 5 |    1.6 min  <- new best, saved
+iter    36/1063 (epoch  10.2) | lr 1.98e-04 | train loss 0.3773 | val Dice 0.0000 | best 0.0125 @ epoch 5 |    3.2 min
+iter    54/1063 (epoch  15.2) | lr 2.87e-04 | train loss 0.2759 | val Dice 0.5417 | best 0.5417 @ epoch 15 |    4.8 min  <- new best, saved
+iter    72/1063 (epoch  20.3) | lr 2.82e-04 | train loss 0.1980 | val Dice 0.7224 | best 0.7224 @ epoch 20 |    6.4 min  <- new best, saved
+iter    90/1063 (epoch  25.4) | lr 2.77e-04 | train loss 0.1590 | val Dice 0.7422 | best 0.7422 @ epoch 25 |    8.0 min  <- new best, saved
+iter   108/1063 (epoch  30.5) | lr 2.73e-04 | train loss 0.1392 | val Dice 0.7639 | best 0.7639 @ epoch 30 |    9.6 min  <- new best, saved
+iter   126/1063 (epoch  35.6) | lr 2.68e-04 | train loss 0.1263 | val Dice 0.7738 | best 0.7738 @ epoch 36 |   11.2 min  <- new best, saved
+iter   144/1063 (epoch  40.7) | lr 2.63e-04 | train loss 0.1155 | val Dice 0.7814 | best 0.7814 @ epoch 41 |   12.8 min  <- new best, saved
+iter   162/1063 (epoch  45.7) | lr 2.59e-04 | train loss 0.1073 | val Dice 0.7780 | best 0.7814 @ epoch 41 |   14.4 min
+iter   180/1063 (epoch  50.8) | lr 2.54e-04 | train loss 0.1003 | val Dice 0.7796 | best 0.7814 @ epoch 41 |   16.0 min
+iter   198/1063 (epoch  55.9) | lr 2.49e-04 | train loss 0.0934 | val Dice 0.7761 | best 0.7814 @ epoch 41 |   17.6 min
+iter   216/1063 (epoch  61.0) | lr 2.45e-04 | train loss 0.0888 | val Dice 0.7792 | best 0.7814 @ epoch 41 |   19.2 min
+iter   234/1063 (epoch  66.1) | lr 2.40e-04 | train loss 0.0835 | val Dice 0.7816 | best 0.7816 @ epoch 66 |   20.9 min  <- new best, saved
+iter   252/1063 (epoch  71.2) | lr 2.35e-04 | train loss 0.0793 | val Dice 0.7797 | best 0.7816 @ epoch 66 |   22.5 min
+iter   270/1063 (epoch  76.2) | lr 2.31e-04 | train loss 0.0760 | val Dice 0.7716 | best 0.7816 @ epoch 66 |   24.1 min
+iter   288/1063 (epoch  81.3) | lr 2.26e-04 | train loss 0.0715 | val Dice 0.7767 | best 0.7816 @ epoch 66 |   25.7 min
+iter   306/1063 (epoch  86.4) | lr 2.21e-04 | train loss 0.0679 | val Dice 0.7783 | best 0.7816 @ epoch 66 |   27.3 min
+iter   324/1063 (epoch  91.5) | lr 2.17e-04 | train loss 0.0648 | val Dice 0.7745 | best 0.7816 @ epoch 66 |   28.9 min
+iter   342/1063 (epoch  96.6) | lr 2.12e-04 | train loss 0.0616 | val Dice 0.7770 | best 0.7816 @ epoch 66 |   30.5 min
+iter   360/1063 (epoch 101.6) | lr 2.07e-04 | train loss 0.0593 | val Dice 0.7756 | best 0.7816 @ epoch 66 |   32.1 min
+iter   378/1063 (epoch 106.7) | lr 2.02e-04 | train loss 0.0573 | val Dice 0.7739 | best 0.7816 @ epoch 66 |   33.7 min
+iter   396/1063 (epoch 111.8) | lr 1.97e-04 | train loss 0.0555 | val Dice 0.7739 | best 0.7816 @ epoch 66 |   35.3 min
+iter   414/1063 (epoch 116.9) | lr 1.93e-04 | train loss 0.0541 | val Dice 0.7766 | best 0.7816 @ epoch 66 |   36.9 min
+Early stopping at epoch 117: no validation improvement for 50 epochs.
+Done: 414 of 1063 iterations (116.9 epochs) in 36.9 min | best val Dice 0.7816 at epoch 66.1 | peak GPU memory 11.54 GB
+===== Mamba-UNet + conv hi-res stages on the 30 test images (threshold 0.5, no post-processing) =====
+                                          mean ± std
+Dice                                 0.7974 ± 0.0384
+IoU                                  0.6647 ± 0.0529
+Precision                            0.7951 ± 0.0687
+Recall (sensitivity)                 0.8062 ± 0.0574
+F1                                   0.7974 ± 0.0384
+HD95 (px)                           11.4338 ± 9.6025
+ASD (px)                             2.1745 ± 1.1002
+Specificity                          0.9882 ± 0.0043
+clDice                               0.8686 ± 0.0414
+Connected components, prediction     5.9000 ± 3.3769
+Connected components, ground truth   1.0000 ± 0.0000
+|components pred - GT|               4.9000 ± 3.3769
+Accuracy                             0.9782 ± 0.0048
+Mean class accuracy                  0.8972 ± 0.0280
+AUC (ROC, per image)                 0.9886 ± 0.0058
+Average precision (PR-AUC)           0.8814 ± 0.0406
+MCC                                  0.7877 ± 0.0394
+Recall thin (width <= 3 px)          0.6954 ± 0.0995
+Recall thick (width > 3 px)          0.8553 ± 0.0478
+pooled AUC 0.9881 | pooled AP 0.8772 | 19.21 M parameters
+with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+training 36.9 min (peak 11.54 GB) | inference 42.1 ± 0.3 ms per image (peak 0.33 GB) on Tesla T4
+/kaggle/working/mu_hires_s42.zip: 86.6 MB (best weights, metrics, test probabilities, history, figures; the large _resume.pth is left out)
+The zip is at /kaggle/working/mu_hires_s42.zip

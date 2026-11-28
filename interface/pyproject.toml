@@ -1,0 +1,33 @@
+[project]
+name = "dca1-model-viewer"
+version = "0.1.0"
+description = "Desktop viewer (PySide6 / Qt 6) for the DCA1 vessel segmentation models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # shared code (vessel_core.py): the same libraries the notebook uses
+    "torch",
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-image",
+    "scikit-learn",
+    "pillow",
+    "matplotlib",
+    # the desktop window (app_desktop.py)
+    "pyside6",
+]
+
+# No [build-system]: this is a plain folder of scripts, not an installable package.
+# Run the app with:   uv run app_desktop.py
+
+# PyTorch: take the CUDA 12.6 build on Linux/Windows. The default PyPI build of recent
+# versions targets CUDA 13 and crashed (segfault in torch.cuda.is_available()) on our
+# WSL laptop. macOS has no CUDA, so it keeps the normal PyPI build.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true

@@ -1,0 +1,15 @@
+# shared (vessel_core.py), the same libraries the notebook uses
+torch
+numpy
+pandas
+scipy
+scikit-image
+scikit-learn
+pillow
+matplotlib
+
+# desktop app (app_desktop.py)
+PySide6
+
+# browser / Colab app (app_web.py)
+gradio>=4

@@ -1,0 +1,101 @@
+run unet_sgd_s42: U-Net [paper SGD]
+  model: U-Net
+  loss:  0.5*CE + 0.5*Dice
+Kaggle: True | Colab: True | run folder: /kaggle/working/runs/unet_sgd_s42
+PyTorch 2.11.0+cu130 | device: cuda (Tesla T4) | mixed precision: True
+DCA1 files in: /kaggle/working/dca1_data
+train 85 | val 19 | test 30 images: all 134 pairs used, no overlap
+at most 300 epochs x 85 images / batch 24 = 1063 iterations (warm-up 0); validation every 18 iterations; early stopping after 50 epochs without improvement (not before epoch 100)
+vessel pixels per training image: mean 0.055, min 0.027, max 0.109
+batch (24, 1, 320, 320) | image range 0.0 - 1.0 | mask values [0.0, 1.0]
+This variant has no Mamba layers: no selective scan needed.
+U-Net [paper SGD]: 31.03 M parameters | a 1x1x320x320 input gives (1, 1, 320, 320)
+micro-batch 24: peak 6.13 GB of 15.6 GB | 0.77 s per forward+backward
+→ micro-batch 24 x 1 accumulation steps = batch 24. Estimated training time ≈ 0.23 h for 1063 iterations (300 epochs; + a few minutes for the test evaluation)
+iter    18/1063 (epoch   5.1) | lr 9.86e-03 | train loss 0.4772 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    0.3 min  <- new best, saved
+iter    36/1063 (epoch  10.2) | lr 9.70e-03 | train loss 0.3231 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    0.5 min
+iter    54/1063 (epoch  15.2) | lr 9.55e-03 | train loss 0.3152 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    0.8 min
+iter    72/1063 (epoch  20.3) | lr 9.40e-03 | train loss 0.3071 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    1.1 min
+iter    90/1063 (epoch  25.4) | lr 9.24e-03 | train loss 0.2983 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    1.3 min
+iter   108/1063 (epoch  30.5) | lr 9.09e-03 | train loss 0.2798 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    1.6 min
+iter   126/1063 (epoch  35.6) | lr 8.94e-03 | train loss 0.2945 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    1.9 min
+iter   144/1063 (epoch  40.7) | lr 8.78e-03 | train loss 0.2769 | val Dice 0.0034 | best 0.0034 @ epoch 41 |    2.1 min  <- new best, saved
+iter   162/1063 (epoch  45.7) | lr 8.63e-03 | train loss 0.2561 | val Dice 0.0221 | best 0.0221 @ epoch 46 |    2.4 min  <- new best, saved
+iter   180/1063 (epoch  50.8) | lr 8.47e-03 | train loss 0.2664 | val Dice 0.0818 | best 0.0818 @ epoch 51 |    2.7 min  <- new best, saved
+iter   198/1063 (epoch  55.9) | lr 8.32e-03 | train loss 0.2124 | val Dice 0.5965 | best 0.5965 @ epoch 56 |    2.9 min  <- new best, saved
+iter   216/1063 (epoch  61.0) | lr 8.16e-03 | train loss 0.1801 | val Dice 0.5322 | best 0.5965 @ epoch 56 |    3.2 min
+iter   234/1063 (epoch  66.1) | lr 8.00e-03 | train loss 0.1466 | val Dice 0.6208 | best 0.6208 @ epoch 66 |    3.5 min  <- new best, saved
+iter   252/1063 (epoch  71.2) | lr 7.85e-03 | train loss 0.1289 | val Dice 0.6244 | best 0.6244 @ epoch 71 |    3.8 min  <- new best, saved
+iter   270/1063 (epoch  76.2) | lr 7.69e-03 | train loss 0.1208 | val Dice 0.6228 | best 0.6244 @ epoch 71 |    4.0 min
+iter   288/1063 (epoch  81.3) | lr 7.53e-03 | train loss 0.1252 | val Dice 0.6141 | best 0.6244 @ epoch 71 |    4.3 min
+iter   306/1063 (epoch  86.4) | lr 7.38e-03 | train loss 0.1215 | val Dice 0.6283 | best 0.6283 @ epoch 86 |    4.6 min  <- new best, saved
+iter   324/1063 (epoch  91.5) | lr 7.22e-03 | train loss 0.1169 | val Dice 0.6357 | best 0.6357 @ epoch 91 |    4.8 min  <- new best, saved
+iter   342/1063 (epoch  96.6) | lr 7.06e-03 | train loss 0.1156 | val Dice 0.6352 | best 0.6357 @ epoch 91 |    5.1 min
+iter   360/1063 (epoch 101.6) | lr 6.90e-03 | train loss 0.1128 | val Dice 0.6387 | best 0.6387 @ epoch 102 |    5.4 min  <- new best, saved
+iter   378/1063 (epoch 106.7) | lr 6.74e-03 | train loss 0.1134 | val Dice 0.6455 | best 0.6455 @ epoch 107 |    5.7 min  <- new best, saved
+iter   396/1063 (epoch 111.8) | lr 6.58e-03 | train loss 0.1129 | val Dice 0.6440 | best 0.6455 @ epoch 107 |    5.9 min
+iter   414/1063 (epoch 116.9) | lr 6.42e-03 | train loss 0.1112 | val Dice 0.6500 | best 0.6500 @ epoch 117 |    6.2 min  <- new best, saved
+iter   432/1063 (epoch 122.0) | lr 6.26e-03 | train loss 0.1095 | val Dice 0.6515 | best 0.6515 @ epoch 122 |    6.5 min  <- new best, saved
+iter   450/1063 (epoch 127.1) | lr 6.10e-03 | train loss 0.1081 | val Dice 0.6497 | best 0.6515 @ epoch 122 |    6.8 min
+iter   468/1063 (epoch 132.1) | lr 5.94e-03 | train loss 0.1077 | val Dice 0.6550 | best 0.6550 @ epoch 132 |    7.0 min  <- new best, saved
+iter   486/1063 (epoch 137.2) | lr 5.78e-03 | train loss 0.1068 | val Dice 0.6565 | best 0.6565 @ epoch 137 |    7.3 min  <- new best, saved
+iter   504/1063 (epoch 142.3) | lr 5.62e-03 | train loss 0.1052 | val Dice 0.6588 | best 0.6588 @ epoch 142 |    7.6 min  <- new best, saved
+iter   522/1063 (epoch 147.4) | lr 5.45e-03 | train loss 0.1054 | val Dice 0.6553 | best 0.6588 @ epoch 142 |    7.8 min
+iter   540/1063 (epoch 152.5) | lr 5.29e-03 | train loss 0.1057 | val Dice 0.6524 | best 0.6588 @ epoch 142 |    8.1 min
+iter   558/1063 (epoch 157.6) | lr 5.13e-03 | train loss 0.1059 | val Dice 0.6539 | best 0.6588 @ epoch 142 |    8.4 min
+iter   576/1063 (epoch 162.6) | lr 4.96e-03 | train loss 0.1072 | val Dice 0.6576 | best 0.6588 @ epoch 142 |    8.7 min
+iter   594/1063 (epoch 167.7) | lr 4.80e-03 | train loss 0.1044 | val Dice 0.6617 | best 0.6617 @ epoch 168 |    8.9 min  <- new best, saved
+iter   612/1063 (epoch 172.8) | lr 4.63e-03 | train loss 0.1039 | val Dice 0.6610 | best 0.6617 @ epoch 168 |    9.2 min
+iter   630/1063 (epoch 177.9) | lr 4.47e-03 | train loss 0.1039 | val Dice 0.6627 | best 0.6627 @ epoch 178 |    9.5 min  <- new best, saved
+iter   648/1063 (epoch 183.0) | lr 4.30e-03 | train loss 0.1023 | val Dice 0.6632 | best 0.6632 @ epoch 183 |    9.7 min  <- new best, saved
+iter   666/1063 (epoch 188.0) | lr 4.13e-03 | train loss 0.1017 | val Dice 0.6651 | best 0.6651 @ epoch 188 |   10.0 min  <- new best, saved
+iter   684/1063 (epoch 193.1) | lr 3.96e-03 | train loss 0.1036 | val Dice 0.6576 | best 0.6651 @ epoch 188 |   10.3 min
+iter   702/1063 (epoch 198.2) | lr 3.79e-03 | train loss 0.1023 | val Dice 0.6668 | best 0.6668 @ epoch 198 |   10.6 min  <- new best, saved
+iter   720/1063 (epoch 203.3) | lr 3.62e-03 | train loss 0.1015 | val Dice 0.6673 | best 0.6673 @ epoch 203 |   10.8 min  <- new best, saved
+iter   738/1063 (epoch 208.4) | lr 3.45e-03 | train loss 0.1016 | val Dice 0.6700 | best 0.6700 @ epoch 208 |   11.1 min  <- new best, saved
+iter   756/1063 (epoch 213.5) | lr 3.28e-03 | train loss 0.1007 | val Dice 0.6668 | best 0.6700 @ epoch 208 |   11.4 min
+iter   774/1063 (epoch 218.5) | lr 3.11e-03 | train loss 0.1010 | val Dice 0.6708 | best 0.6708 @ epoch 219 |   11.7 min  <- new best, saved
+iter   792/1063 (epoch 223.6) | lr 2.93e-03 | train loss 0.1005 | val Dice 0.6739 | best 0.6739 @ epoch 224 |   11.9 min  <- new best, saved
+iter   810/1063 (epoch 228.7) | lr 2.76e-03 | train loss 0.1002 | val Dice 0.6738 | best 0.6739 @ epoch 224 |   12.2 min
+iter   828/1063 (epoch 233.8) | lr 2.58e-03 | train loss 0.1001 | val Dice 0.6723 | best 0.6739 @ epoch 224 |   12.5 min
+iter   846/1063 (epoch 238.9) | lr 2.40e-03 | train loss 0.1005 | val Dice 0.6682 | best 0.6739 @ epoch 224 |   12.7 min
+iter   864/1063 (epoch 244.0) | lr 2.22e-03 | train loss 0.0995 | val Dice 0.6711 | best 0.6739 @ epoch 224 |   13.0 min
+iter   882/1063 (epoch 249.0) | lr 2.04e-03 | train loss 0.0995 | val Dice 0.6699 | best 0.6739 @ epoch 224 |   13.3 min
+iter   900/1063 (epoch 254.1) | lr 1.86e-03 | train loss 0.0991 | val Dice 0.6766 | best 0.6766 @ epoch 254 |   13.6 min  <- new best, saved
+iter   918/1063 (epoch 259.2) | lr 1.68e-03 | train loss 0.0977 | val Dice 0.6696 | best 0.6766 @ epoch 254 |   13.8 min
+iter   936/1063 (epoch 264.3) | lr 1.49e-03 | train loss 0.0982 | val Dice 0.6751 | best 0.6766 @ epoch 254 |   14.1 min
+iter   954/1063 (epoch 269.4) | lr 1.30e-03 | train loss 0.0979 | val Dice 0.6769 | best 0.6769 @ epoch 269 |   14.4 min  <- new best, saved
+iter   972/1063 (epoch 274.4) | lr 1.11e-03 | train loss 0.0979 | val Dice 0.6747 | best 0.6769 @ epoch 269 |   14.6 min
+iter   990/1063 (epoch 279.5) | lr 9.09e-04 | train loss 0.0974 | val Dice 0.6783 | best 0.6783 @ epoch 280 |   14.9 min  <- new best, saved
+iter  1008/1063 (epoch 284.6) | lr 7.07e-04 | train loss 0.0974 | val Dice 0.6738 | best 0.6783 @ epoch 280 |   15.2 min
+iter  1026/1063 (epoch 289.7) | lr 4.99e-04 | train loss 0.0977 | val Dice 0.6714 | best 0.6783 @ epoch 280 |   15.5 min
+iter  1044/1063 (epoch 294.8) | lr 2.80e-04 | train loss 0.0971 | val Dice 0.6729 | best 0.6783 @ epoch 280 |   15.7 min
+iter  1062/1063 (epoch 299.9) | lr 3.52e-05 | train loss 0.0977 | val Dice 0.6753 | best 0.6783 @ epoch 280 |   16.0 min
+iter  1063/1063 (epoch 300.1) | lr 1.89e-05 | train loss 0.0976 | val Dice 0.6754 | best 0.6783 @ epoch 280 |   16.0 min
+Done: 1063 of 1063 iterations (300.1 epochs) in 16.0 min | best val Dice 0.6783 at epoch 279.5 | peak GPU memory 6.01 GB
+===== U-Net [paper SGD] on the 30 test images (threshold 0.5, no post-processing) =====
+                                           mean ± std
+Dice                                  0.7177 ± 0.0547
+IoU                                   0.5624 ± 0.0651
+Precision                             0.6408 ± 0.1079
+Recall (sensitivity)                  0.8448 ± 0.0941
+F1                                    0.7177 ± 0.0547
+HD95 (px)                           32.6183 ± 21.0541
+ASD (px)                              5.8550 ± 3.2374
+Specificity                           0.9714 ± 0.0128
+clDice                                0.7764 ± 0.0661
+Connected components, prediction     27.0000 ± 9.2550
+Connected components, ground truth    1.0000 ± 0.0000
+|components pred - GT|               26.0000 ± 9.2550
+Accuracy                              0.9644 ± 0.0096
+Mean class accuracy                   0.9081 ± 0.0431
+AUC (ROC, per image)                  0.9850 ± 0.0058
+Average precision (PR-AUC)            0.8267 ± 0.0613
+MCC                                   0.7131 ± 0.0517
+Recall thin (width <= 3 px)           0.7401 ± 0.1691
+Recall thick (width > 3 px)           0.8954 ± 0.0808
+pooled AUC 0.9826 | pooled AP 0.8050 | 31.03 M parameters
+with TTA (reported separately): Dice 0.7154 | clDice 0.7766 | HD95 31.57
+training 16.0 min (peak 6.01 GB) | inference 16.4 ± 0.2 ms per image (peak 0.44 GB) on Tesla T4
+/kaggle/working/unet_sgd_s42.zip: 133.3 MB (best weights, metrics, test probabilities, history, figures; the large _resume.pth is left out)
+The zip is at /kaggle/working/unet_sgd_s42.zip

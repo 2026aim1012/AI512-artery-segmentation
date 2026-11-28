@@ -1,0 +1,37 @@
+[project]
+name = "dca1-viewer-build"
+version = "0.1.0"
+description = "Build environment for the standalone desktop viewer (PyInstaller, CPU-only PyTorch)"
+requires-python = "==3.12.*"
+dependencies = [
+    # the same libraries as ../pyproject.toml, but smaller:
+    "torch==2.14.1",          # CPU-only build (see [tool.uv.sources]): no CUDA/cuDNN (3.6 GB) and no Triton (0.9 GB)
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-image",
+    "scikit-learn",
+    "pillow",
+    "matplotlib",
+    "pyside6-essentials",     # QtCore/QtGui/QtWidgets only: "pyside6" also installs ~500 MB of Qt add-ons we never use
+    "pyinstaller",
+]
+
+# Not an installable package: this folder only holds the build environment.
+# Build:   cd interface   then   uv run --project packaging packaging/build.py
+
+[tool.uv]
+# The three targets. Intel Macs are left out: PyTorch stopped making macOS x86_64 wheels after 2.2.
+environments = [
+    "sys_platform == 'linux'",
+    "sys_platform == 'win32'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

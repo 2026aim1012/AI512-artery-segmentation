@@ -1,0 +1,69 @@
+run mu_tversky_s42: Mamba-UNet, focal Tversky
+  model: Mamba-UNet
+  loss:  0.5*CE + 0.5*FocalTversky
+Kaggle: True | Colab: True | run folder: /kaggle/working/runs/mu_tversky_s42
+PyTorch 2.11.0+cu130 | device: cuda (Tesla T4) | mixed precision: True
+DCA1 files in: /kaggle/working/dca1_data
+train 85 | val 19 | test 30 images: all 134 pairs used, no overlap
+at most 300 epochs x 85 images / batch 24 = 1063 iterations (warm-up 53); validation every 18 iterations; early stopping after 50 epochs without improvement (not before epoch 100)
+vessel pixels per training image: mean 0.055, min 0.027, max 0.109
+batch (24, 1, 320, 320) | image range 0.0 - 1.0 | mask values [0.0, 1.0]
+Testing the selective scan (the first Triton call compiles the kernels, ~30 s) ...
+  triton: largest relative error vs the float64 loop = 3.1e-06
+→ selective-scan backend: triton
+VMamba-Tiny: 119 encoder tensors and 78 mirrored decoder tensors loaded, 0 skipped (shape mismatch), 21 of the model's 218 tensors keep their init
+Mamba-UNet, focal Tversky: 19.12 M parameters | a 1x1x320x320 input gives (1, 1, 320, 320)
+micro-batch 24: out of memory
+micro-batch 12: peak 9.56 GB of 15.6 GB | 2.48 s per forward+backward
+→ micro-batch 12 x 2 accumulation steps = batch 24. Estimated training time ≈ 1.46 h for 1063 iterations (300 epochs; + a few minutes for the test evaluation)
+iter    18/1063 (epoch   5.1) | lr 1.00e-04 | train loss 0.7226 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    1.5 min  <- new best, saved
+iter    36/1063 (epoch  10.2) | lr 1.98e-04 | train loss 0.5216 | val Dice 0.5598 | best 0.5598 @ epoch 10 |    3.1 min  <- new best, saved
+iter    54/1063 (epoch  15.2) | lr 2.87e-04 | train loss 0.3108 | val Dice 0.6656 | best 0.6656 @ epoch 15 |    4.6 min  <- new best, saved
+iter    72/1063 (epoch  20.3) | lr 2.82e-04 | train loss 0.2579 | val Dice 0.7292 | best 0.7292 @ epoch 20 |    6.2 min  <- new best, saved
+iter    90/1063 (epoch  25.4) | lr 2.77e-04 | train loss 0.2252 | val Dice 0.7525 | best 0.7525 @ epoch 25 |    7.8 min  <- new best, saved
+iter   108/1063 (epoch  30.5) | lr 2.73e-04 | train loss 0.2049 | val Dice 0.7732 | best 0.7732 @ epoch 30 |    9.3 min  <- new best, saved
+iter   126/1063 (epoch  35.6) | lr 2.68e-04 | train loss 0.1917 | val Dice 0.7756 | best 0.7756 @ epoch 36 |   10.9 min  <- new best, saved
+iter   144/1063 (epoch  40.7) | lr 2.63e-04 | train loss 0.1801 | val Dice 0.7763 | best 0.7763 @ epoch 41 |   12.5 min  <- new best, saved
+iter   162/1063 (epoch  45.7) | lr 2.59e-04 | train loss 0.1748 | val Dice 0.7784 | best 0.7784 @ epoch 46 |   14.1 min  <- new best, saved
+iter   180/1063 (epoch  50.8) | lr 2.54e-04 | train loss 0.1668 | val Dice 0.7820 | best 0.7820 @ epoch 51 |   15.6 min  <- new best, saved
+iter   198/1063 (epoch  55.9) | lr 2.49e-04 | train loss 0.1604 | val Dice 0.7812 | best 0.7820 @ epoch 51 |   17.2 min
+iter   216/1063 (epoch  61.0) | lr 2.45e-04 | train loss 0.1552 | val Dice 0.7838 | best 0.7838 @ epoch 61 |   18.8 min  <- new best, saved
+iter   234/1063 (epoch  66.1) | lr 2.40e-04 | train loss 0.1481 | val Dice 0.7872 | best 0.7872 @ epoch 66 |   20.3 min  <- new best, saved
+iter   252/1063 (epoch  71.2) | lr 2.35e-04 | train loss 0.1458 | val Dice 0.7815 | best 0.7872 @ epoch 66 |   21.9 min
+iter   270/1063 (epoch  76.2) | lr 2.31e-04 | train loss 0.1453 | val Dice 0.7845 | best 0.7872 @ epoch 66 |   23.5 min
+iter   288/1063 (epoch  81.3) | lr 2.26e-04 | train loss 0.1351 | val Dice 0.7832 | best 0.7872 @ epoch 66 |   25.1 min
+iter   306/1063 (epoch  86.4) | lr 2.21e-04 | train loss 0.1309 | val Dice 0.7846 | best 0.7872 @ epoch 66 |   26.6 min
+iter   324/1063 (epoch  91.5) | lr 2.17e-04 | train loss 0.1292 | val Dice 0.7832 | best 0.7872 @ epoch 66 |   28.2 min
+iter   342/1063 (epoch  96.6) | lr 2.12e-04 | train loss 0.1237 | val Dice 0.7836 | best 0.7872 @ epoch 66 |   29.8 min
+iter   360/1063 (epoch 101.6) | lr 2.07e-04 | train loss 0.1215 | val Dice 0.7813 | best 0.7872 @ epoch 66 |   31.4 min
+iter   378/1063 (epoch 106.7) | lr 2.02e-04 | train loss 0.1177 | val Dice 0.7856 | best 0.7872 @ epoch 66 |   32.9 min
+iter   396/1063 (epoch 111.8) | lr 1.97e-04 | train loss 0.1166 | val Dice 0.7830 | best 0.7872 @ epoch 66 |   34.5 min
+iter   414/1063 (epoch 116.9) | lr 1.93e-04 | train loss 0.1149 | val Dice 0.7827 | best 0.7872 @ epoch 66 |   36.1 min
+Early stopping at epoch 117: no validation improvement for 50 epochs.
+Done: 414 of 1063 iterations (116.9 epochs) in 36.1 min | best val Dice 0.7872 at epoch 66.1 | peak GPU memory 9.64 GB
+===== Mamba-UNet, focal Tversky on the 30 test images (threshold 0.5, no post-processing) =====
+                                          mean ± std
+Dice                                 0.7978 ± 0.0394
+IoU                                  0.6653 ± 0.0544
+Precision                            0.7426 ± 0.0699
+Recall (sensitivity)                 0.8692 ± 0.0497
+F1                                   0.7978 ± 0.0394
+HD95 (px)                           12.0278 ± 9.6839
+ASD (px)                             2.3245 ± 1.1673
+Specificity                          0.9828 ± 0.0058
+clDice                               0.8678 ± 0.0449
+Connected components, prediction     8.9000 ± 4.8590
+Connected components, ground truth   1.0000 ± 0.0000
+|components pred - GT|               7.9000 ± 4.8590
+Accuracy                             0.9765 ± 0.0059
+Mean class accuracy                  0.9260 ± 0.0241
+AUC (ROC, per image)                 0.9906 ± 0.0056
+Average precision (PR-AUC)           0.8813 ± 0.0434
+MCC                                  0.7899 ± 0.0388
+Recall thin (width <= 3 px)          0.7957 ± 0.0973
+Recall thick (width > 3 px)          0.9040 ± 0.0412
+pooled AUC 0.9902 | pooled AP 0.8782 | 19.12 M parameters
+with TTA (reported separately): Dice 0.8082 | clDice 0.8790 | HD95 10.26
+training 36.1 min (peak 9.64 GB) | inference 38.3 ± 0.5 ms per image (peak 0.33 GB) on Tesla T4
+/kaggle/working/mu_tversky_s42.zip: 85.6 MB (best weights, metrics, test probabilities, history, figures; the large _resume.pth is left out)
+The zip is at /kaggle/working/mu_tversky_s42.zip

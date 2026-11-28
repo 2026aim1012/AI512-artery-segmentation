@@ -1,0 +1,15 @@
+# virtual environments (uv makes them again from pyproject.toml + uv.lock)
+.venv/
+venv/
+packaging/.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# PyInstaller output (packaging/build.py)
+packaging/build/
+packaging/dist/
+
+# Windows download markers
+*:Zone.Identifier

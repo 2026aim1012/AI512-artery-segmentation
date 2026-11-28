@@ -1,0 +1,61 @@
+run unet_e100_s42: U-Net, 100 epochs
+  model: U-Net
+  loss:  0.5*CE + 0.5*Dice
+Kaggle: True | Colab: True | run folder: /kaggle/working/runs/unet_e100_s42
+PyTorch 2.11.0+cu130 | device: cuda (Tesla T4) | mixed precision: True
+DCA1 files in: /kaggle/working/dca1_data
+train 85 | val 19 | test 30 images: all 134 pairs used, no overlap
+at most 100 epochs x 85 images / batch 24 = 355 iterations (warm-up 18); validation every 18 iterations; early stopping after 50 epochs without improvement (not before epoch 100)
+vessel pixels per training image: mean 0.055, min 0.027, max 0.109
+batch (24, 1, 320, 320) | image range 0.0 - 1.0 | mask values [0.0, 1.0]
+This variant has no Mamba layers: no selective scan needed.
+U-Net, 100 epochs: 31.03 M parameters | a 1x1x320x320 input gives (1, 1, 320, 320)
+micro-batch 24: peak 6.13 GB of 15.6 GB | 0.78 s per forward+backward
+→ micro-batch 24 x 1 accumulation steps = batch 24. Estimated training time ≈ 0.08 h for 355 iterations (100 epochs; + a few minutes for the test evaluation)
+iter    18/355 (epoch   5.1) | lr 2.87e-04 | train loss 0.5626 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    0.3 min  <- new best, saved
+iter    36/355 (epoch  10.2) | lr 2.73e-04 | train loss 0.3059 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    0.5 min
+iter    54/355 (epoch  15.2) | lr 2.59e-04 | train loss 0.3004 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    0.8 min
+iter    72/355 (epoch  20.3) | lr 2.45e-04 | train loss 0.2798 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    1.1 min
+iter    90/355 (epoch  25.4) | lr 2.31e-04 | train loss 0.2854 | val Dice 0.0438 | best 0.0438 @ epoch 25 |    1.3 min  <- new best, saved
+iter   108/355 (epoch  30.5) | lr 2.17e-04 | train loss 0.2395 | val Dice 0.5779 | best 0.5779 @ epoch 30 |    1.6 min  <- new best, saved
+iter   126/355 (epoch  35.6) | lr 2.03e-04 | train loss 0.1780 | val Dice 0.5446 | best 0.5779 @ epoch 30 |    1.9 min
+iter   144/355 (epoch  40.7) | lr 1.89e-04 | train loss 0.1425 | val Dice 0.5639 | best 0.5779 @ epoch 30 |    2.1 min
+iter   162/355 (epoch  45.7) | lr 1.74e-04 | train loss 0.1432 | val Dice 0.6263 | best 0.6263 @ epoch 46 |    2.4 min  <- new best, saved
+iter   180/355 (epoch  50.8) | lr 1.60e-04 | train loss 0.1372 | val Dice 0.6295 | best 0.6295 @ epoch 51 |    2.7 min  <- new best, saved
+iter   198/355 (epoch  55.9) | lr 1.45e-04 | train loss 0.1235 | val Dice 0.6358 | best 0.6358 @ epoch 56 |    2.9 min  <- new best, saved
+iter   216/355 (epoch  61.0) | lr 1.30e-04 | train loss 0.1188 | val Dice 0.6265 | best 0.6358 @ epoch 56 |    3.2 min
+iter   234/355 (epoch  66.1) | lr 1.15e-04 | train loss 0.1148 | val Dice 0.6326 | best 0.6358 @ epoch 56 |    3.5 min
+iter   252/355 (epoch  71.2) | lr 9.94e-05 | train loss 0.1117 | val Dice 0.6512 | best 0.6512 @ epoch 71 |    3.8 min  <- new best, saved
+iter   270/355 (epoch  76.2) | lr 8.37e-05 | train loss 0.1073 | val Dice 0.6553 | best 0.6553 @ epoch 76 |    4.0 min  <- new best, saved
+iter   288/355 (epoch  81.3) | lr 6.78e-05 | train loss 0.1121 | val Dice 0.6382 | best 0.6553 @ epoch 76 |    4.3 min
+iter   306/355 (epoch  86.4) | lr 5.14e-05 | train loss 0.1078 | val Dice 0.6587 | best 0.6587 @ epoch 86 |    4.6 min  <- new best, saved
+iter   324/355 (epoch  91.5) | lr 3.44e-05 | train loss 0.1041 | val Dice 0.6605 | best 0.6605 @ epoch 91 |    4.8 min  <- new best, saved
+iter   342/355 (epoch  96.6) | lr 1.63e-05 | train loss 0.1016 | val Dice 0.6641 | best 0.6641 @ epoch 97 |    5.1 min  <- new best, saved
+iter   355/355 (epoch 100.2) | lr 1.52e-06 | train loss 0.1012 | val Dice 0.6628 | best 0.6641 @ epoch 97 |    5.3 min
+Done: 355 of 355 iterations (100.2 epochs) in 5.3 min | best val Dice 0.6641 at epoch 96.6 | peak GPU memory 6.13 GB
+===== U-Net, 100 epochs on the 30 test images (threshold 0.5, no post-processing) =====
+                                           mean ± std
+Dice                                  0.7177 ± 0.0546
+IoU                                   0.5625 ± 0.0669
+Precision                             0.6834 ± 0.1060
+Recall (sensitivity)                  0.7898 ± 0.1263
+F1                                    0.7177 ± 0.0546
+HD95 (px)                           28.4093 ± 15.0855
+ASD (px)                              5.1869 ± 2.6193
+Specificity                           0.9776 ± 0.0113
+clDice                                0.7749 ± 0.0635
+Connected components, prediction     25.0000 ± 9.7909
+Connected components, ground truth    1.0000 ± 0.0000
+|components pred - GT|               24.0000 ± 9.7909
+Accuracy                              0.9671 ± 0.0082
+Mean class accuracy                   0.8837 ± 0.0593
+AUC (ROC, per image)                  0.9841 ± 0.0061
+Average precision (PR-AUC)            0.8133 ± 0.0611
+MCC                                   0.7110 ± 0.0523
+Recall thin (width <= 3 px)           0.6259 ± 0.2021
+Recall thick (width > 3 px)           0.8641 ± 0.1143
+pooled AUC 0.9806 | pooled AP 0.7880 | 31.03 M parameters
+with TTA (reported separately): Dice 0.7131 | clDice 0.7740 | HD95 28.22
+training 5.3 min (peak 6.13 GB) | inference 16.4 ± 0.2 ms per image (peak 0.43 GB) on Tesla T4
+/kaggle/working/unet_e100_s42.zip: 133.3 MB (best weights, metrics, test probabilities, history, figures; the large _resume.pth is left out)
+The zip is at /kaggle/working/unet_e100_s42.zip

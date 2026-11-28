@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Project-specific --------------------------------------------------------
+# Re-include project files that the generic Python rules above would drop:
+# the PyInstaller recipe of the standalone viewer (matched by *.spec) ...
+!interface/packaging/dca1_viewer.spec
+# ... and the Kaggle training logs of the 34 runs (matched by *.log)
+!trained_models/**/*.log
+
+# Windows download markers
+*:Zone.Identifier

@@ -1,0 +1,710 @@
+11:30:52 2 GPU(s): Tesla T4, Tesla T4
+11:30:52   GPU 0: mu_hires_s42 -> mu_loss_s42 -> mu_bs8_s42 -> mu_cldice_s42 -> proposed_sgd_s42
+11:30:52   GPU 1: mu_dgcs_s42 -> mamba_unet_e100_s42 -> mu_lr1e4_s42 -> mamba_unet_scratch_s42 -> unet_lr1e3_s42 -> proposed_aug_s42
+11:31:00 DCA1 data: /kaggle/working/dca1_data
+11:31:00 VMamba-Tiny weights: /root/.cache/torch/hub/checkpoints/vssmtiny_dp01_ckpt_epoch_292.pth
+11:31:00 mu_dgcs_s42: started on GPU 1
+11:31:00 mu_hires_s42: started on GPU 0
+11:41:00 --- 0.17 h ---
+11:41:00 mu_hires_s42                 running on GPU 0 (training stops at 11.2 h at the latest)
+    iter    90/1063 (epoch  25.4) | lr 2.77e-04 | train loss 0.1590 | val Dice 0.7422 | best 0.7422 @ epoch 25 |    8.0 min  <- new best, saved
+11:41:00 mu_dgcs_s42                  running on GPU 1 (training stops at 11.2 h at the latest)
+    iter    72/1063 (epoch  20.3) | lr 2.82e-04 | train loss 0.1153 | val Dice 0.7049 | best 0.7049 @ epoch 20 |    8.4 min  <- new best, saved
+11:51:00 --- 0.34 h ---
+11:51:00 mu_hires_s42                 running on GPU 0 (training stops at 11.2 h at the latest)
+    iter   198/1063 (epoch  55.9) | lr 2.49e-04 | train loss 0.0934 | val Dice 0.7761 | best 0.7814 @ epoch 41 |   17.6 min
+11:51:00 mu_dgcs_s42                  running on GPU 1 (training stops at 11.2 h at the latest)
+    iter   162/1063 (epoch  45.7) | lr 2.59e-04 | train loss 0.0677 | val Dice 0.7719 | best 0.7719 @ epoch 46 |   18.9 min  <- new best, saved
+12:01:00 --- 0.50 h ---
+12:01:00 mu_hires_s42                 running on GPU 0 (training stops at 11.2 h at the latest)
+    iter   324/1063 (epoch  91.5) | lr 2.17e-04 | train loss 0.0648 | val Dice 0.7745 | best 0.7816 @ epoch 66 |   28.9 min
+12:01:00 mu_dgcs_s42                  running on GPU 1 (training stops at 11.2 h at the latest)
+    iter   234/1063 (epoch  66.1) | lr 2.40e-04 | train loss 0.0550 | val Dice 0.7740 | best 0.7751 @ epoch 61 |   27.4 min
+12:09:25 mu_hires_s42: finished
+12:09:25 mu_loss_s42: started on GPU 0
+12:11:00 --- 0.67 h ---
+12:11:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+12:11:00 mu_dgcs_s42                  running on GPU 1 (training stops at 11.2 h at the latest)
+    iter   324/1063 (epoch  91.5) | lr 2.17e-04 | train loss 0.0448 | val Dice 0.7727 | best 0.7751 @ epoch 61 |   37.9 min
+12:11:00 mu_loss_s42                  running on GPU 0 (training stops at 10.6 h at the latest)
+    → micro-batch 12 x 2 accumulation steps = batch 24. Estimated training time ≈ 1.45 h for 1063 iterations (300 epochs; + a few minutes for the test evaluation)
+12:21:00 --- 0.84 h ---
+12:21:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+12:21:00 mu_dgcs_s42                  running on GPU 1 (training stops at 11.2 h at the latest)
+    iter   414/1063 (epoch 116.9) | lr 1.93e-04 | train loss 0.0391 | val Dice 0.7753 | best 0.7759 @ epoch 97 |   48.4 min
+12:21:00 mu_loss_s42                  running on GPU 0 (training stops at 10.6 h at the latest)
+    iter   126/1063 (epoch  35.6) | lr 2.68e-04 | train loss 0.1438 | val Dice 0.7519 | best 0.7519 @ epoch 36 |   10.6 min  <- new best, saved
+12:31:00 --- 1.00 h ---
+12:31:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+12:31:00 mu_dgcs_s42                  running on GPU 1 (training stops at 11.2 h at the latest)
+    iter   486/1063 (epoch 137.2) | lr 1.73e-04 | train loss 0.0342 | val Dice 0.7672 | best 0.7759 @ epoch 97 |   56.9 min
+12:31:00 mu_loss_s42                  running on GPU 0 (training stops at 10.6 h at the latest)
+    iter   234/1063 (epoch  66.1) | lr 2.40e-04 | train loss 0.1169 | val Dice 0.7712 | best 0.7743 @ epoch 51 |   19.8 min
+12:33:56 mu_dgcs_s42: finished
+12:33:56 mamba_unet_e100_s42: started on GPU 1
+12:41:00 --- 1.17 h ---
+12:41:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+12:41:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+12:41:00 mu_loss_s42                  running on GPU 0 (training stops at 10.6 h at the latest)
+    iter   360/1063 (epoch 101.6) | lr 2.07e-04 | train loss 0.0964 | val Dice 0.7719 | best 0.7789 @ epoch 86 |   30.5 min
+12:41:00 mamba_unet_e100_s42          running on GPU 1 (training stops at 10.2 h at the latest)
+    iter    72/355 (epoch  20.3) | lr 2.45e-04 | train loss 0.1105 | val Dice 0.6713 | best 0.6713 @ epoch 20 |    6.1 min  <- new best, saved
+12:51:00 --- 1.34 h ---
+12:51:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+12:51:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+12:51:00 mu_loss_s42                  running on GPU 0 (training stops at 10.6 h at the latest)
+    iter   468/1063 (epoch 132.1) | lr 1.78e-04 | train loss 0.0876 | val Dice 0.7795 | best 0.7795 @ epoch 132 |   39.7 min  <- new best, saved
+12:51:00 mamba_unet_e100_s42          running on GPU 1 (training stops at 10.2 h at the latest)
+    iter   180/355 (epoch  50.8) | lr 1.60e-04 | train loss 0.0692 | val Dice 0.7702 | best 0.7702 @ epoch 51 |   15.3 min  <- new best, saved
+13:01:00 --- 1.50 h ---
+13:01:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+13:01:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+13:01:00 mu_loss_s42                  running on GPU 0 (training stops at 10.6 h at the latest)
+    iter   594/1063 (epoch 167.7) | lr 1.44e-04 | train loss 0.0771 | val Dice 0.7856 | best 0.7856 @ epoch 168 |   50.4 min  <- new best, saved
+13:01:00 mamba_unet_e100_s42          running on GPU 1 (training stops at 10.2 h at the latest)
+    iter   306/355 (epoch  86.4) | lr 5.14e-05 | train loss 0.0533 | val Dice 0.7785 | best 0.7785 @ epoch 86 |   26.1 min  <- new best, saved
+13:05:32 mamba_unet_e100_s42: finished
+13:05:32 mu_lr1e4_s42: started on GPU 1
+13:11:00 --- 1.67 h ---
+13:11:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+13:11:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+13:11:00 mu_loss_s42                  running on GPU 0 (training stops at 10.6 h at the latest)
+    iter   702/1063 (epoch 198.2) | lr 1.14e-04 | train loss 0.0696 | val Dice 0.7846 | best 0.7856 @ epoch 168 |   59.6 min
+13:11:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+13:11:00 mu_lr1e4_s42                 running on GPU 1 (training stops at 9.7 h at the latest)
+    iter    54/1063 (epoch  15.2) | lr 9.55e-05 | train loss 0.2517 | val Dice 0.5755 | best 0.5755 @ epoch 15 |    4.6 min  <- new best, saved
+13:16:22 mu_loss_s42: finished
+13:16:22 mu_bs8_s42: started on GPU 0
+13:21:00 --- 1.84 h ---
+13:21:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+13:21:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+13:21:00 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+13:21:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+13:21:00 mu_lr1e4_s42                 running on GPU 1 (training stops at 9.7 h at the latest)
+    iter   162/1063 (epoch  45.7) | lr 8.63e-05 | train loss 0.0842 | val Dice 0.7499 | best 0.7499 @ epoch 46 |   13.8 min  <- new best, saved
+13:21:00 mu_bs8_s42                   running on GPU 0 (training stops at 9.5 h at the latest)
+    iter   106/3188 (epoch  10.0) | lr 1.94e-04 | train loss 0.1309 | val Dice 0.7092 | best 0.7092 @ epoch 10 |    2.9 min  <- new best, saved
+13:31:00 --- 2.00 h ---
+13:31:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+13:31:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+13:31:00 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+13:31:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+13:31:00 mu_lr1e4_s42                 running on GPU 1 (training stops at 9.7 h at the latest)
+    iter   288/1063 (epoch  81.3) | lr 7.53e-05 | train loss 0.0628 | val Dice 0.7749 | best 0.7763 @ epoch 76 |   24.6 min
+13:31:00 mu_bs8_s42                   running on GPU 0 (training stops at 9.5 h at the latest)
+    iter   477/3188 (epoch  44.9) | lr 2.59e-04 | train loss 0.0539 | val Dice 0.7769 | best 0.7787 @ epoch 35 |   13.2 min
+13:41:00 --- 2.17 h ---
+13:41:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+13:41:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+13:41:00 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+13:41:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+13:41:00 mu_lr1e4_s42                 running on GPU 1 (training stops at 9.7 h at the latest)
+    iter   396/1063 (epoch 111.8) | lr 6.58e-05 | train loss 0.0541 | val Dice 0.7781 | best 0.7781 @ epoch 112 |   33.8 min  <- new best, saved
+13:41:00 mu_bs8_s42                   running on GPU 0 (training stops at 9.5 h at the latest)
+    iter   848/3188 (epoch  79.8) | lr 2.27e-04 | train loss 0.0390 | val Dice 0.7856 | best 0.7885 @ epoch 75 |   23.5 min
+13:51:00 --- 2.34 h ---
+13:51:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+13:51:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+13:51:00 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+13:51:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+13:51:00 mu_lr1e4_s42                 running on GPU 1 (training stops at 9.7 h at the latest)
+    iter   522/1063 (epoch 147.4) | lr 5.45e-05 | train loss 0.0476 | val Dice 0.7719 | best 0.7781 @ epoch 112 |   44.5 min
+13:51:00 mu_bs8_s42                   running on GPU 0 (training stops at 9.5 h at the latest)
+    iter  1219/3188 (epoch 114.7) | lr 1.95e-04 | train loss 0.0310 | val Dice 0.7818 | best 0.7885 @ epoch 75 |   33.8 min
+13:55:48 mu_bs8_s42: finished
+13:55:48 mu_cldice_s42: started on GPU 0
+13:55:56 mu_lr1e4_s42: finished
+13:55:56 mamba_unet_scratch_s42: started on GPU 1
+14:01:00 --- 2.50 h ---
+14:01:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+14:01:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+14:01:00 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+14:01:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+14:01:00 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+14:01:00 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+14:01:00 mu_cldice_s42                running on GPU 0 (training stops at 8.8 h at the latest)
+    iter    36/1063 (epoch  10.2) | lr 1.98e-04 | train loss 0.6205 | val Dice 0.5784 | best 0.5784 @ epoch 10 |    3.1 min  <- new best, saved
+14:01:00 mamba_unet_scratch_s42       running on GPU 1 (training stops at 8.8 h at the latest)
+    iter    36/1063 (epoch  10.2) | lr 1.98e-04 | train loss 0.3317 | val Dice 0.0000 | best 0.0000 @ epoch 5 |    3.1 min
+14:11:00 --- 2.67 h ---
+14:11:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+14:11:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+14:11:00 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+14:11:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+14:11:00 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+14:11:00 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+14:11:00 mu_cldice_s42                running on GPU 0 (training stops at 8.8 h at the latest)
+    iter   162/1063 (epoch  45.7) | lr 2.59e-04 | train loss 0.1360 | val Dice 0.7742 | best 0.7742 @ epoch 46 |   14.1 min  <- new best, saved
+14:11:00 mamba_unet_scratch_s42       running on GPU 1 (training stops at 8.8 h at the latest)
+    iter   162/1063 (epoch  45.7) | lr 2.59e-04 | train loss 0.1334 | val Dice 0.6363 | best 0.6363 @ epoch 46 |   13.9 min  <- new best, saved
+14:21:00 --- 2.84 h ---
+14:21:00 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+14:21:00 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+14:21:00 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+14:21:00 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+14:21:00 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+14:21:00 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+14:21:00 mu_cldice_s42                running on GPU 0 (training stops at 8.8 h at the latest)
+    iter   270/1063 (epoch  76.2) | lr 2.31e-04 | train loss 0.1016 | val Dice 0.7847 | best 0.7847 @ epoch 76 |   23.5 min  <- new best, saved
+14:21:00 mamba_unet_scratch_s42       running on GPU 1 (training stops at 8.8 h at the latest)
+    iter   270/1063 (epoch  76.2) | lr 2.31e-04 | train loss 0.0893 | val Dice 0.7077 | best 0.7115 @ epoch 71 |   23.1 min
+14:31:01 --- 3.00 h ---
+14:31:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+14:31:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+14:31:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+14:31:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+14:31:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+14:31:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+14:31:01 mu_cldice_s42                running on GPU 0 (training stops at 8.8 h at the latest)
+    iter   396/1063 (epoch 111.8) | lr 1.97e-04 | train loss 0.0722 | val Dice 0.7771 | best 0.7847 @ epoch 76 |   34.4 min
+14:31:01 mamba_unet_scratch_s42       running on GPU 1 (training stops at 8.8 h at the latest)
+    iter   396/1063 (epoch 111.8) | lr 1.97e-04 | train loss 0.0662 | val Dice 0.7497 | best 0.7497 @ epoch 112 |   33.9 min  <- new best, saved
+14:36:10 mu_cldice_s42: finished
+14:36:10 proposed_sgd_s42: started on GPU 0
+14:41:01 --- 3.17 h ---
+14:41:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+14:41:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+14:41:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+14:41:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+14:41:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+14:41:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+14:41:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+14:41:01 mamba_unet_scratch_s42       running on GPU 1 (training stops at 8.8 h at the latest)
+    iter   504/1063 (epoch 142.3) | lr 1.69e-04 | train loss 0.0540 | val Dice 0.7336 | best 0.7497 @ epoch 112 |   43.2 min
+14:41:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    iter    18/1063 (epoch   5.1) | lr 9.86e-03 | train loss 0.6901 | val Dice 0.3862 | best 0.3862 @ epoch 5 |    2.1 min  <- new best, saved
+14:46:34 mamba_unet_scratch_s42: finished
+14:46:34 unet_lr1e3_s42: started on GPU 1
+14:51:01 --- 3.34 h ---
+14:51:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+14:51:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+14:51:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+14:51:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+14:51:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+14:51:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+14:51:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+14:51:01 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+14:51:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    iter   108/1063 (epoch  30.5) | lr 9.09e-03 | train loss 0.1928 | val Dice 0.6995 | best 0.6995 @ epoch 30 |   13.0 min  <- new best, saved
+14:51:01 unet_lr1e3_s42               running on GPU 1 (training stops at 8.0 h at the latest)
+    iter   252/1063 (epoch  71.2) | lr 7.85e-04 | train loss 0.1575 | val Dice 0.5384 | best 0.5565 @ epoch 66 |    3.7 min
+15:01:01 --- 3.50 h ---
+15:01:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+15:01:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+15:01:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+15:01:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+15:01:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+15:01:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+15:01:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+15:01:01 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+15:01:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    iter   198/1063 (epoch  55.9) | lr 8.32e-03 | train loss 0.1775 | val Dice 0.7171 | best 0.7223 @ epoch 46 |   23.8 min
+15:01:01 unet_lr1e3_s42               running on GPU 1 (training stops at 8.0 h at the latest)
+    iter   936/1063 (epoch 264.3) | lr 1.49e-04 | train loss 0.0572 | val Dice 0.7666 | best 0.7705 @ epoch 229 |   13.7 min
+15:02:13 unet_lr1e3_s42: finished
+15:02:13 proposed_aug_s42: started on GPU 1
+15:11:01 --- 3.67 h ---
+15:11:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+15:11:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+15:11:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+15:11:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+15:11:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+15:11:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+15:11:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+15:11:01 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+15:11:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    iter   270/1063 (epoch  76.2) | lr 7.69e-03 | train loss 0.1757 | val Dice 0.7302 | best 0.7302 @ epoch 76 |   32.5 min  <- new best, saved
+15:11:01 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+15:11:01 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter    54/1063 (epoch  15.2) | lr 2.87e-04 | train loss 0.2709 | val Dice 0.7277 | best 0.7277 @ epoch 15 |    6.5 min  <- new best, saved
+15:21:01 --- 3.84 h ---
+15:21:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+15:21:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+15:21:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+15:21:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+15:21:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+15:21:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+15:21:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+15:21:01 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+15:21:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    iter   360/1063 (epoch 101.6) | lr 6.90e-03 | train loss 0.1619 | val Dice 0.7344 | best 0.7388 @ epoch 97 |   43.3 min
+15:21:01 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+15:21:01 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   144/1063 (epoch  40.7) | lr 2.63e-04 | train loss 0.1643 | val Dice 0.7479 | best 0.7672 @ epoch 36 |   17.4 min
+15:31:01 --- 4.00 h ---
+15:31:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+15:31:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+15:31:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+15:31:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+15:31:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+15:31:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+15:31:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+15:31:01 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+15:31:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    iter   450/1063 (epoch 127.1) | lr 6.10e-03 | train loss 0.1555 | val Dice 0.7481 | best 0.7529 @ epoch 122 |   54.1 min
+15:31:01 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+15:31:01 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   216/1063 (epoch  61.0) | lr 2.45e-04 | train loss 0.1390 | val Dice 0.7642 | best 0.7722 @ epoch 46 |   26.1 min
+15:41:01 --- 4.17 h ---
+15:41:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+15:41:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+15:41:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+15:41:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+15:41:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+15:41:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+15:41:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+15:41:01 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+15:41:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    iter   522/1063 (epoch 147.4) | lr 5.45e-03 | train loss 0.1525 | val Dice 0.7512 | best 0.7529 @ epoch 122 |   62.8 min
+15:41:01 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+15:41:01 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   306/1063 (epoch  86.4) | lr 2.21e-04 | train loss 0.1208 | val Dice 0.7736 | best 0.7769 @ epoch 71 |   36.9 min
+15:51:01 --- 4.34 h ---
+15:51:01 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+15:51:01 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+15:51:01 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+15:51:01 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+15:51:01 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+15:51:01 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+15:51:01 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+15:51:01 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+15:51:01 proposed_sgd_s42             running on GPU 0 (training stops at 8.2 h at the latest)
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+15:51:01 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+15:51:01 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   396/1063 (epoch 111.8) | lr 1.97e-04 | train loss 0.1068 | val Dice 0.7872 | best 0.7891 @ epoch 107 |   47.8 min
+15:51:13 proposed_sgd_s42: finished
+15:56:13 --- 4.42 h ---
+15:56:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+15:56:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+15:56:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+15:56:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+15:56:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+15:56:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+15:56:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+15:56:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+15:56:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+15:56:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+15:56:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   432/1063 (epoch 122.0) | lr 1.88e-04 | train loss 0.1026 | val Dice 0.7858 | best 0.7891 @ epoch 107 |   52.1 min
+16:01:13 --- 4.51 h ---
+16:01:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:01:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:01:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:01:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:01:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:01:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:01:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:01:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:01:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:01:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:01:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   468/1063 (epoch 132.1) | lr 1.78e-04 | train loss 0.0973 | val Dice 0.7862 | best 0.7893 @ epoch 127 |   56.5 min
+16:06:13 --- 4.59 h ---
+16:06:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:06:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:06:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:06:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:06:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:06:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:06:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:06:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:06:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:06:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:06:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   522/1063 (epoch 147.4) | lr 1.64e-04 | train loss 0.0926 | val Dice 0.7878 | best 0.7893 @ epoch 127 |   63.0 min
+16:11:13 --- 4.67 h ---
+16:11:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:11:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:11:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:11:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:11:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:11:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:11:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:11:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:11:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:11:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:11:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   558/1063 (epoch 157.6) | lr 1.54e-04 | train loss 0.0888 | val Dice 0.7876 | best 0.7913 @ epoch 152 |   67.3 min
+16:16:13 --- 4.76 h ---
+16:16:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:16:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:16:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:16:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:16:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:16:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:16:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:16:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:16:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:16:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:16:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   594/1063 (epoch 167.7) | lr 1.44e-04 | train loss 0.0870 | val Dice 0.7909 | best 0.7935 @ epoch 163 |   71.7 min
+16:21:13 --- 4.84 h ---
+16:21:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:21:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:21:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:21:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:21:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:21:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:21:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:21:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:21:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:21:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:21:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   648/1063 (epoch 183.0) | lr 1.29e-04 | train loss 0.0825 | val Dice 0.7896 | best 0.7935 @ epoch 163 |   78.2 min
+16:26:13 --- 4.92 h ---
+16:26:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:26:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:26:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:26:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:26:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:26:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:26:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:26:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:26:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:26:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:26:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   684/1063 (epoch 193.1) | lr 1.19e-04 | train loss 0.0803 | val Dice 0.7925 | best 0.7947 @ epoch 188 |   82.5 min
+16:31:13 --- 5.01 h ---
+16:31:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:31:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:31:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:31:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:31:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:31:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:31:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:31:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:31:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:31:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:31:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   720/1063 (epoch 203.3) | lr 1.09e-04 | train loss 0.0804 | val Dice 0.7954 | best 0.7954 @ epoch 203 |   86.8 min  <- new best, saved
+16:36:13 --- 5.09 h ---
+16:36:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:36:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:36:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:36:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:36:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:36:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:36:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:36:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:36:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:36:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:36:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   756/1063 (epoch 213.5) | lr 9.84e-05 | train loss 0.0765 | val Dice 0.7913 | best 0.7954 @ epoch 203 |   91.2 min
+16:41:13 --- 5.17 h ---
+16:41:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:41:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:41:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:41:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:41:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:41:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:41:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:41:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:41:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:41:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:41:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   810/1063 (epoch 228.7) | lr 8.27e-05 | train loss 0.0722 | val Dice 0.7923 | best 0.7954 @ epoch 203 |   97.7 min
+16:46:13 --- 5.26 h ---
+16:46:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:46:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:46:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:46:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:46:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:46:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:46:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:46:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:46:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:46:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:46:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   846/1063 (epoch 238.9) | lr 7.21e-05 | train loss 0.0714 | val Dice 0.7932 | best 0.7954 @ epoch 203 |  102.0 min
+16:51:13 --- 5.34 h ---
+16:51:13 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:51:13 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:51:13 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:51:13 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:51:13 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:51:13 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:51:13 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:51:13 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:51:13 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:51:13 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:51:13 proposed_aug_s42             running on GPU 1 (training stops at 7.7 h at the latest)
+    iter   882/1063 (epoch 249.0) | lr 6.13e-05 | train loss 0.0727 | val Dice 0.7941 | best 0.7954 @ epoch 203 |  106.4 min
+16:52:12 proposed_aug_s42: finished
+16:52:12 --- 5.36 h ---
+16:52:12 mu_hires_s42                 finished
+    with TTA (reported separately): Dice 0.8094 | clDice 0.8803 | HD95 11.16
+16:52:12 mu_dgcs_s42                  finished
+    with TTA (reported separately): Dice 0.8073 | clDice 0.8732 | HD95 9.51
+16:52:12 mu_loss_s42                  finished
+    with TTA (reported separately): Dice 0.8011 | clDice 0.8791 | HD95 11.09
+16:52:12 mamba_unet_e100_s42          finished
+    with TTA (reported separately): Dice 0.8052 | clDice 0.8738 | HD95 10.24
+16:52:12 mu_lr1e4_s42                 finished
+    with TTA (reported separately): Dice 0.8060 | clDice 0.8720 | HD95 9.81
+16:52:12 mu_bs8_s42                   finished
+    with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+16:52:12 mu_cldice_s42                finished
+    with TTA (reported separately): Dice 0.8069 | clDice 0.8889 | HD95 11.42
+16:52:12 mamba_unet_scratch_s42       finished
+    with TTA (reported separately): Dice 0.7773 | clDice 0.8313 | HD95 18.49
+16:52:12 proposed_sgd_s42             finished
+    with TTA (reported separately): Dice 0.7667 | clDice 0.8476 | HD95 17.59
+16:52:12 unet_lr1e3_s42               finished
+    with TTA (reported separately): Dice 0.7947 | clDice 0.8607 | HD95 16.06
+16:52:12 proposed_aug_s42             finished
+    with TTA (reported separately): Dice 0.8086 | clDice 0.8904 | HD95 10.31
+16:52:12 
+=== all runs done ===
+16:52:12 mu_hires_s42                 finished
+16:52:12 mu_dgcs_s42                  finished
+16:52:12 mu_loss_s42                  finished
+16:52:12 mamba_unet_e100_s42          finished
+16:52:12 mu_lr1e4_s42                 finished
+16:52:12 mu_bs8_s42                   finished
+16:52:12 mu_cldice_s42                finished
+16:52:12 mamba_unet_scratch_s42       finished
+16:52:12 proposed_sgd_s42             finished
+16:52:12 unet_lr1e3_s42               finished
+16:52:12 proposed_aug_s42             finished
+16:52:12 run zips in /kaggle/working (Kaggle: the Output tab; Colab: your Google Drive): ['mamba_unet_e100_s42.zip', 'mamba_unet_scratch_s42.zip', 'mu_bs8_s42.zip', 'mu_cldice_s42.zip', 'mu_dgcs_s42.zip', 'mu_hires_s42.zip', 'mu_loss_s42.zip', 'mu_lr1e4_s42.zip', 'proposed_aug_s42.zip', 'proposed_sgd_s42.zip', 'unet_lr1e3_s42.zip']

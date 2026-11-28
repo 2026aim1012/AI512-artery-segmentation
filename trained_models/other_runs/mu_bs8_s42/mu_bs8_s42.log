@@ -1,0 +1,71 @@
+run mu_bs8_s42: Mamba-UNet, batch 8
+  model: Mamba-UNet
+  loss:  0.5*CE + 0.5*Dice
+Kaggle: True | Colab: True | run folder: /kaggle/working/runs/mu_bs8_s42
+PyTorch 2.11.0+cu130 | device: cuda (Tesla T4) | mixed precision: True
+DCA1 files in: /kaggle/working/dca1_data
+train 85 | val 19 | test 30 images: all 134 pairs used, no overlap
+at most 300 epochs x 85 images / batch 8 = 3188 iterations (warm-up 159); validation every 53 iterations; early stopping after 50 epochs without improvement (not before epoch 100)
+vessel pixels per training image: mean 0.055, min 0.027, max 0.109
+batch (8, 1, 320, 320) | image range 0.0 - 0.984 | mask values [0.0, 1.0]
+Testing the selective scan (the first Triton call compiles the kernels, ~30 s) ...
+  triton: largest relative error vs the float64 loop = 3.1e-06
+→ selective-scan backend: triton
+VMamba-Tiny: 119 encoder tensors and 78 mirrored decoder tensors loaded, 0 skipped (shape mismatch), 21 of the model's 218 tensors keep their init
+Mamba-UNet, batch 8: 19.12 M parameters | a 1x1x320x320 input gives (1, 1, 320, 320)
+micro-batch  8: peak 6.51 GB of 15.6 GB | 1.60 s per forward+backward
+→ micro-batch 8 x 1 accumulation steps = batch 8. Estimated training time ≈ 1.42 h for 3188 iterations (300 epochs; + a few minutes for the test evaluation)
+iter    53/3188 (epoch   5.0) | lr 9.85e-05 | train loss 0.4143 | val Dice 0.5113 | best 0.5113 @ epoch 5 |    1.4 min  <- new best, saved
+iter   106/3188 (epoch  10.0) | lr 1.94e-04 | train loss 0.1309 | val Dice 0.7092 | best 0.7092 @ epoch 10 |    2.9 min  <- new best, saved
+iter   159/3188 (epoch  15.0) | lr 2.87e-04 | train loss 0.0943 | val Dice 0.7572 | best 0.7572 @ epoch 15 |    4.4 min  <- new best, saved
+iter   212/3188 (epoch  20.0) | lr 2.82e-04 | train loss 0.0787 | val Dice 0.7530 | best 0.7572 @ epoch 15 |    5.8 min
+iter   265/3188 (epoch  24.9) | lr 2.78e-04 | train loss 0.0717 | val Dice 0.7758 | best 0.7758 @ epoch 25 |    7.3 min  <- new best, saved
+iter   318/3188 (epoch  29.9) | lr 2.73e-04 | train loss 0.0664 | val Dice 0.7700 | best 0.7758 @ epoch 25 |    8.8 min
+iter   371/3188 (epoch  34.9) | lr 2.68e-04 | train loss 0.0607 | val Dice 0.7787 | best 0.7787 @ epoch 35 |   10.3 min  <- new best, saved
+iter   424/3188 (epoch  39.9) | lr 2.64e-04 | train loss 0.0588 | val Dice 0.7760 | best 0.7787 @ epoch 35 |   11.7 min
+iter   477/3188 (epoch  44.9) | lr 2.59e-04 | train loss 0.0539 | val Dice 0.7769 | best 0.7787 @ epoch 35 |   13.2 min
+iter   530/3188 (epoch  49.9) | lr 2.55e-04 | train loss 0.0521 | val Dice 0.7812 | best 0.7812 @ epoch 50 |   14.7 min  <- new best, saved
+iter   583/3188 (epoch  54.9) | lr 2.50e-04 | train loss 0.0490 | val Dice 0.7837 | best 0.7837 @ epoch 55 |   16.1 min  <- new best, saved
+iter   636/3188 (epoch  59.9) | lr 2.46e-04 | train loss 0.0455 | val Dice 0.7781 | best 0.7837 @ epoch 55 |   17.6 min
+iter   689/3188 (epoch  64.8) | lr 2.41e-04 | train loss 0.0437 | val Dice 0.7812 | best 0.7837 @ epoch 55 |   19.1 min
+iter   742/3188 (epoch  69.8) | lr 2.36e-04 | train loss 0.0413 | val Dice 0.7823 | best 0.7837 @ epoch 55 |   20.6 min
+iter   795/3188 (epoch  74.8) | lr 2.32e-04 | train loss 0.0393 | val Dice 0.7885 | best 0.7885 @ epoch 75 |   22.0 min  <- new best, saved
+iter   848/3188 (epoch  79.8) | lr 2.27e-04 | train loss 0.0390 | val Dice 0.7856 | best 0.7885 @ epoch 75 |   23.5 min
+iter   901/3188 (epoch  84.8) | lr 2.23e-04 | train loss 0.0359 | val Dice 0.7804 | best 0.7885 @ epoch 75 |   25.0 min
+iter   954/3188 (epoch  89.8) | lr 2.18e-04 | train loss 0.0353 | val Dice 0.7794 | best 0.7885 @ epoch 75 |   26.5 min
+iter  1007/3188 (epoch  94.8) | lr 2.13e-04 | train loss 0.0346 | val Dice 0.7768 | best 0.7885 @ epoch 75 |   27.9 min
+iter  1060/3188 (epoch  99.8) | lr 2.09e-04 | train loss 0.0339 | val Dice 0.7809 | best 0.7885 @ epoch 75 |   29.4 min
+iter  1113/3188 (epoch 104.8) | lr 2.04e-04 | train loss 0.0321 | val Dice 0.7800 | best 0.7885 @ epoch 75 |   30.9 min
+iter  1166/3188 (epoch 109.7) | lr 1.99e-04 | train loss 0.0317 | val Dice 0.7797 | best 0.7885 @ epoch 75 |   32.4 min
+iter  1219/3188 (epoch 114.7) | lr 1.95e-04 | train loss 0.0310 | val Dice 0.7818 | best 0.7885 @ epoch 75 |   33.8 min
+iter  1272/3188 (epoch 119.7) | lr 1.90e-04 | train loss 0.0305 | val Dice 0.7742 | best 0.7885 @ epoch 75 |   35.3 min
+iter  1325/3188 (epoch 124.7) | lr 1.85e-04 | train loss 0.0298 | val Dice 0.7835 | best 0.7885 @ epoch 75 |   36.8 min
+iter  1378/3188 (epoch 129.7) | lr 1.80e-04 | train loss 0.0277 | val Dice 0.7818 | best 0.7885 @ epoch 75 |   38.2 min
+Early stopping at epoch 130: no validation improvement for 50 epochs.
+Done: 1378 of 3188 iterations (129.7 epochs) in 38.3 min | best val Dice 0.7885 at epoch 74.8 | peak GPU memory 6.51 GB
+===== Mamba-UNet, batch 8 on the 30 test images (threshold 0.5, no post-processing) =====
+                                          mean ± std
+Dice                                 0.8026 ± 0.0348
+IoU                                  0.6716 ± 0.0479
+Precision                            0.7804 ± 0.0587
+Recall (sensitivity)                 0.8319 ± 0.0564
+F1                                   0.8026 ± 0.0348
+HD95 (px)                           10.4449 ± 7.9072
+ASD (px)                             2.1218 ± 1.0444
+Specificity                          0.9867 ± 0.0043
+clDice                               0.8705 ± 0.0373
+Connected components, prediction     8.3333 ± 3.9421
+Connected components, ground truth   1.0000 ± 0.0000
+|components pred - GT|               7.3333 ± 3.9421
+Accuracy                             0.9782 ± 0.0048
+Mean class accuracy                  0.9093 ± 0.0275
+AUC (ROC, per image)                 0.9919 ± 0.0044
+Average precision (PR-AUC)           0.8901 ± 0.0405
+MCC                                  0.7930 ± 0.0355
+Recall thin (width <= 3 px)          0.7338 ± 0.1044
+Recall thick (width > 3 px)          0.8782 ± 0.0483
+pooled AUC 0.9918 | pooled AP 0.8885 | 19.12 M parameters
+with TTA (reported separately): Dice 0.8139 | clDice 0.8797 | HD95 10.54
+training 38.3 min (peak 6.51 GB) | inference 36.7 ± 0.3 ms per image (peak 0.33 GB) on Tesla T4
+/kaggle/working/mu_bs8_s42.zip: 86.5 MB (best weights, metrics, test probabilities, history, figures; the large _resume.pth is left out)
+The zip is at /kaggle/working/mu_bs8_s42.zip
