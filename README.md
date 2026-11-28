@@ -27,6 +27,7 @@ AI512-artery-segmentation/
 |   ├-- selected_top5/        the five models reported below (Hybrid-clDice = proposed)
 |   ├-- other_runs/           the other 27 configurations
 |   └-- kaggle_session_logs/  scheduler log of each Kaggle pass
+├-- .github/workflows/        CI that builds the standalone desktop app for Linux, Windows and macOS
 └-- interface/                app to run, inspect and compare trained models
     ├-- vessel_core.py        all logic: checkpoint loading, prediction, metrics, plots (no GUI)
     ├-- paper_models.py       network definitions (identical to the notebook's)
@@ -36,7 +37,6 @@ AI512-artery-segmentation/
     ├-- Interface_Colab.ipynb launches app_web.py on Google Colab
     ├-- pyproject.toml, uv.lock, .python-version, requirements.txt
     ├-- packaging/            PyInstaller build of a standalone CPU-only app (no Python needed)
-    ├-- .github/workflows/    CI that builds that app for Linux, Windows and macOS
     ├-- README.md             interface manual
     └-- DESIGN.md             interface design notes
 ```
@@ -497,6 +497,11 @@ The app has four tabs:
   of them.
 - **Test-set results**: the saved per-image results of every loaded run, with mean ± std tables, the published
   values, paired Wilcoxon-Holm tests, box plots and training curves.
+
+**Standalone desktop app.** The *Build desktop viewer* GitHub Actions workflow
+(`.github/workflows/build-viewer.yml`) builds a self-contained app that needs no Python, for Linux, Windows and
+macOS (Apple Silicon). It runs on every push to `main` that changes `interface/`, or by hand from the **Actions**
+tab. Each build is smoke-tested, and the three archives can be downloaded from the run's **Artifacts**.
 
  `interface/README.md`
 covers the standalone build, drag and drop, zoom and the other features.

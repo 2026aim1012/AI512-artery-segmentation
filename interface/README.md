@@ -60,11 +60,11 @@ few minutes, starts the finished app once with a test model to check it works, a
 | Windows | `DCA1-Viewer\DCA1-Viewer.exe` | `DCA1-Viewer-windows-x64.zip` |
 | macOS (Apple Silicon, macOS 14+) | `DCA1-Viewer.app` | `DCA1-Viewer-macos-arm64.zip` |
 
-**All three without owning all three systems:** push this `interface/` folder as the root of a GitHub repository
-(`.gitignore` keeps the `.venv`s, caches and build output out of it; no models are needed) and run the workflow
-`.github/workflows/build-viewer.yml` (Actions -> *Build desktop viewer* -> *Run workflow*). It builds and tests the
-app on Linux, Windows and macOS and gives the three archives as downloads. Pushing a tag `viewer-v...` also attaches
-them to a GitHub release.
+**All three without owning all three systems:** the GitHub Actions workflow `.github/workflows/build-viewer.yml`
+at the root of this repository does it. It runs on every push to `main` that changes `interface/`, or by hand
+(Actions -> *Build desktop viewer* -> *Run workflow*). It checks out only `interface/` (no models are needed), builds
+and tests the app on Linux, Windows and macOS (Apple Silicon), and gives the three archives as downloads under the
+run's *Artifacts*. Pushing a tag `viewer-v...` also attaches them to a GitHub release.
 
 **On the other computer:** unpack and start `DCA1-Viewer` (Linux), `DCA1-Viewer.exe` (Windows) or `DCA1-Viewer.app`
 (macOS). No models are built in: add them in the app (or drag them onto it).
