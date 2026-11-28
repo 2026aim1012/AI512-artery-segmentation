@@ -59,7 +59,7 @@ jobs:
             libxcb-render-util0 libxcb-image0
 
       - name: Build and smoke-test
-        run: uv run --locked --project packaging packaging/build.py
+        run: uv run --locked --project packaging packaging/build.py --no-strip   # 22.04's strip breaks scipy's OpenBLAS
 
       - uses: actions/upload-artifact@v6
         with:
