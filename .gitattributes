@@ -1,8 +1,0 @@
-# Model checkpoints are stored with Git LFS: the U-Net checkpoints are 124 MB, over GitHub's 100 MB file limit.
-# git-lfs must be installed (and `git lfs install` run once) BEFORE `git add`, or the files are added as normal blobs.
-*.pth filter=lfs diff=lfs merge=lfs -text
-*.zip filter=lfs diff=lfs merge=lfs -text
-*.7z filter=lfs diff=lfs merge=lfs -text
-*.mp4 filter=lfs diff=lfs merge=lfs -text
-*.bin filter=lfs diff=lfs merge=lfs -text
-*.pt filter=lfs diff=lfs merge=lfs -text
